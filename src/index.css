@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-ink antialiased dark:bg-night dark:text-pista-50; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-pista-600; }
+}
+@layer components {
+  .page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .card { @apply rounded-3xl border border-pista-100 bg-white shadow-soft transition duration-300 dark:border-white/10 dark:bg-night-card; }
+  .card-hover { @apply hover:-translate-y-1 hover:shadow-lift; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-95 disabled:opacity-50; }
+  .btn-primary { @apply btn bg-pista-500 text-ink hover:bg-pista-400; }
+  .btn-dark { @apply btn bg-ink text-white hover:bg-pista-900 dark:bg-pista-500 dark:text-ink; }
+  .btn-ghost { @apply btn border border-pista-200 bg-white text-ink hover:bg-pista-50 dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/5; }
+  .input { @apply w-full rounded-full border border-pista-200 bg-white px-4 py-2.5 text-sm outline-none transition placeholder:text-ink-soft/70 focus:border-pista-600 focus:ring-4 focus:ring-pista-200/60 dark:border-white/15 dark:bg-night dark:text-white dark:focus:ring-pista-500/20; }
+  .muted { @apply text-ink-soft dark:text-pista-100/60; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-pista-200 bg-white px-4 py-2 text-sm font-medium transition hover:border-pista-500 dark:border-white/15 dark:bg-transparent; }
+  .chip-on { @apply border-pista-500 bg-pista-500 text-ink; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
